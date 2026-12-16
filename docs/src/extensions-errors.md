@@ -385,8 +385,10 @@ the difference:
   [`NO_COLOR`](https://no-color.org/) disables them.
 - All messages, labels and help lines are localized like the rest of uutils
   (see [Localization](l10n.md)).
-- The rendering can be compiled out entirely: it sits behind the
-  `feat_diagnostics` cargo feature, which is on by default. Building with
+- The rendering can be compiled out entirely. Use the `diagnostics` Cargo
+  feature for both the multicall binary and standalone utility crates that
+  support it. The multicall binary enables diagnostics by default and also
+  accepts the existing `feat_diagnostics` spelling. Building with
   `--no-default-features` (plus a `feat_os_*` selection) drops the renderer
   and its `ariadne` dependency, and every utility keeps its plain one-line
   messages.

@@ -412,6 +412,7 @@ default = ["feat_common_core", "feat_diagnostics"]
 unix = ["feat_os_unix"]
 windows = ["feat_os_windows"]
 ## project-specific feature shortcodes
+diagnostics = ["feat_diagnostics"]
 expensive_tests = []
 # Opt-in: use OpenSSL (libcrypto) for md5/sha1/sha2-family digests in the
 # checksum utilities instead of the pure-Rust crates. Provides large speedups

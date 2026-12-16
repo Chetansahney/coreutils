@@ -922,7 +922,7 @@ jobs:
       run: |
         echo "RUSTC_WRAPPER=sccache" >> $GITHUB_ENV
         echo "SCCACHE_GHA_ENABLED=true" >> $GITHUB_ENV
-    # The caret diagnostics (`feat_diagnostics`) are on by default; packagers
+    # The caret diagnostics are on by default; packagers
     # who want the smaller dependency tree build with them off, so that build
     # must stay green. The caret snapshot tests are gated on the feature and
     # compile out; everything else runs as usual against the plain messages.
@@ -944,6 +944,10 @@ jobs:
           exit 1
         fi
         echo "OK: ariadne is not in the dependency tree"
+    - name: Verify the diagnostics feature alias
+      run: |
+        cargo check -p coreutils --no-default-features --features cut,diagnostics
+        cargo tree -p coreutils --no-default-features --features cut,diagnostics -e normal -i ariadne
 
   test_selinux:
     name: Build/SELinux
